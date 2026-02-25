@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#070A12" />
+  <meta name="description" content="my-project — Modern project landing page" />
+  <title>my-project | Modern Landing</title>
+
+  <style>
+    :root{
+      --bg:#070A12;
+      --bg2:#0A0F1E;
+      --text:rgba(255,255,255,.9);
+      --muted:rgba(255,255,255,.64);
+      --faint:rgba(255,255,255,.44);
+      --line:rgba(255,255,255,.12);
+      --card:rgba(255,255,255,.06);
+      --card2:rgba(255,255,255,.09);
+      --violet:#7c3aed;
+      --cyan:#06b6d4;
+      --green:#22c55e;
+      --pink:#ec4899;
+      --shadow:0 30px 100px rgba(0,0,0,.55);
+      --r1:18px;
+      --r2:28px;
+      --max:1120px;
+      --gap:18px;
+    }
+    [data-theme="light"]{
+      --bg:#f7f7fb;
+      --bg2:#ffffff;
+      --text:rgba(10,15,23,.9);
+      --muted:rgba(10,15,23,.62);
+      --faint:rgba(10,15,23,.45);
+      --line:rgba(10,15,23,.12);
+      --card:rgba(10,15,23,.06);
+      --card2:rgba(10,15,23,.09);
+      --shadow:0 20px 70px rgba(10,15,23,.14);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 20% -10%, rgba(124,58,237,.40), transparent 55%),
+        radial-gradient(900px 600px at 105% 5%, rgba(6,182,212,.25), transparent 55%),
+        radial-gradient(900px 600px at 60% 115%, rgba(34,197,94,.20), transparent 60%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+      overflow-x:hidden;
+      scroll-behavior:smooth;
+    }
+    a{color:inherit; text-decoration:none}
+    p{line-height:1.7}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 18px}
+    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace}
+
+    /* FX layers */
+    .fx{position:fixed; inset:0; pointer-events:none; z-index:-1}
+    .grain{
+      position:absolute; inset:0;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
+      opacity:.18;
+      mix-blend-mode: overlay;
+    }
+    [data-theme="light"] .grain{opacity:.10; mix-blend-mode:multiply}
+    .orb{
+      position:absolute;
+      width: 620px; height: 620px;
+      border-radius: 50%;
+      filter: blur(50px);
+      opacity: .55;
+      transform: translate3d(0,0,0);
+      will-change: transform;
+    }
+    .orb.a{ background: radial-gradient(circle at 30% 30%, rgba(124,58,237,.9), rgba(124,58,237,0) 55%); left:-180px; top:-220px;}
+    .orb.b{ background: radial-gradient(circle at 40% 40%, rgba(6,182,212,.9), rgba(6,182,212,0) 55%); right:-220px; top:-160px;}
+    .orb.c{ background: radial-gradient(circle at 40% 40%, rgba(34,197,94,.9), rgba(34,197,94,0) 55%); left:25%; bottom:-340px;}
+
+    /* Nav */
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(to bottom, rgba(0,0,0,.55), rgba(0,0,0,0));
+      border-bottom:1px solid var(--line);
+    }
+    [data-theme="light"] .nav{
+      background: linear-gradient(to bottom, rgba(255,255,255,.8), rgba(255,255,255,0));
+    }
+    .nav-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px; padding:14px 0;
+    }
+    .brand{display:flex; align-items:center; gap:10px; font-weight:850; letter-spacing:.2px}
+    .logo{
+      width:34px; height:34px; border-radius:12px;
+      background:
+        radial-gradient(12px 12px at 30% 30%, rgba(255,255,255,.75), rgba(255,255,255,0) 60%),
+        linear-gradient(135deg, rgba(124,58,237,.95), rgba(6,182,212,.9));
+      box-shadow: 0 18px 55px rgba(124,58,237,.28);
+      border:1px solid rgba(255,255,255,.25);
+    }
+    .nav-links{display:flex; align-items:center; gap:12px; flex-wrap:wrap; justify-content:flex-end}
+    .nav-links a{
+      font-size:13px; color:var(--muted);
+      padding:8px 10px; border-radius:999px;
+      border:1px solid transparent;
+      transition:.22s ease;
+    }
+    .nav-links a:hover{color:var(--text); background:var(--card); border-color:var(--line); transform:translateY(-1px)}
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:9px 12px; border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color: var(--muted);
+      cursor:pointer;
+      transition:.22s ease;
+      box-shadow: 0 12px 40px rgba(0,0,0,.25);
+      user-select:none;
+    }
+    .pill:hover{transform:translateY(-1px); background:var(--card2); color:var(--text)}
+    .dot{width:8px; height:8px; border-radius:99px; background: linear-gradient(135deg,var(--violet),var(--cyan)); box-shadow:0 0 0 4px rgba(124,58,237,.12)}
+
+    /* Hero */
+    .hero{padding: 44px 0 22px}
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: var(--gap);
+      align-items:stretch;
+    }
+    @media (max-width: 920px){.hero-grid{grid-template-columns:1fr}}
+
+    .card{
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, var(--card), rgba(255,255,255,.03));
+      border-radius: var(--r2);
+      box-shadow: var(--shadow);
+      position:relative;
+      overflow:hidden;
+      transform: translateZ(0);
+    }
+    .card::before{
+      content:"";
+      position:absolute; inset:-1px;
+      background:
+        radial-gradient(900px 260px at 20% 10%, rgba(124,58,237,.22), transparent 60%),
+        radial-gradient(900px 260px at 80% 0%, rgba(6,182,212,.16), transparent 60%);
+      pointer-events:none;
+    }
+    .card::after{
+      content:"";
+      position:absolute;
+      inset:-120px;
+      background: conic-gradient(from 180deg at 50% 50%, rgba(124,58,237,.0), rgba(124,58,237,.18), rgba(6,182,212,.12), rgba(34,197,94,.12), rgba(236,72,153,.10), rgba(124,58,237,.0));
+      filter: blur(22px);
+      opacity:.65;
+      animation: spin 18s linear infinite;
+      pointer-events:none;
+      mix-blend-mode: screen;
+    }
+    [data-theme="light"] .card::after{mix-blend-mode:multiply; opacity:.35}
+    @keyframes spin{to{transform: rotate(360deg)}}
+
+    .card-inner{position:relative; padding:26px}
+    .kicker{display:flex; flex-wrap:wrap; align-items:center; gap:10px; color:var(--muted); font-size:13px}
+    .badge{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:7px 10px; border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      position:relative; overflow:hidden;
+    }
+    .badge::before{
+      content:"";
+      position:absolute; inset:0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.14), transparent);
+      transform: translateX(-120%);
+      animation: shimmer 4.8s ease-in-out infinite;
+      opacity:.55;
+      pointer-events:none;
+    }
+    @keyframes shimmer{
+      0%{transform: translateX(-120%)}
+      55%{transform: translateX(120%)}
+      100%{transform: translateX(120%)}
+    }
+    .h1{margin:14px 0 10px; font-size:44px; letter-spacing:-1px; line-height:1.06}
+    @media (max-width: 520px){.h1{font-size:34px}}
+    .grad1{background: linear-gradient(135deg, rgba(124,58,237,1), rgba(6,182,212,1)); -webkit-background-clip:text; background-clip:text; color:transparent}
+    .grad2{background: linear-gradient(135deg, rgba(34,197,94,1), rgba(6,182,212,1)); -webkit-background-clip:text; background-clip:text; color:transparent}
+    .sub{margin:0; font-size:15px; color:var(--muted); max-width:72ch}
+
+    .cta{margin-top:18px; display:flex; gap:12px; flex-wrap:wrap; align-items:center}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding:11px 14px; border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      font-weight:650; font-size:14px;
+      transition:.22s ease;
+      cursor:pointer;
+      position:relative; overflow:hidden;
+      transform: translateZ(0);
+    }
+    .btn:hover{transform: translateY(-2px); background: var(--card2)}
+    .btn.primary{
+      border-color: rgba(124,58,237,.45);
+      background: linear-gradient(135deg, rgba(124,58,237,.95), rgba(6,182,212,.86));
+      color:#fff;
+      box-shadow: 0 20px 60px rgba(124,58,237,.28);
+    }
+    .btn.primary:hover{filter: brightness(1.05)}
+    .btn .icon{width:16px; height:16px; opacity:.92}
+    .btn.ripple::after{
+      content:"";
+      position:absolute; inset:0;
+      background: radial-gradient(circle at var(--x,50%) var(--y,50%), rgba(255,255,255,.26), transparent 45%);
+      opacity:0;
+      transition: opacity .35s ease;
+      pointer-events:none;
+    }
+    .btn.ripple:hover::after{opacity:1}
+
+    /* Side */
+    .side{display:grid; gap: var(--gap); align-content:start}
+    .mini{
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, var(--card), rgba(255,255,255,.02));
+      border-radius: var(--r1);
+      padding:18px;
+      position:relative;
+      overflow:hidden;
+      transform: translateZ(0);
+    }
+    .mini::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(380px 170px at 15% 10%, rgba(236,72,153,.12), transparent 60%),
+        radial-gradient(380px 170px at 90% 10%, rgba(6,182,212,.12), transparent 60%);
+      pointer-events:none;
+      opacity:.7;
+    }
+    .mini h3{margin:0 0 10px; font-size:14px; color:var(--muted); font-weight:700; letter-spacing:.2px; position:relative}
+    .stat{display:flex; align-items:flex-end; justify-content:space-between; gap:10px; padding:12px 0; border-top:1px dashed var(--line); position:relative}
+    .stat:first-of-type{border-top:none; padding-top:0}
+    .stat b{font-size:14px}
+    .stat span{font-size:12px; color:var(--muted)}
+    .kbd{
+      font-size:12px;
+      padding:2px 7px;
+      border-radius:8px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color: var(--muted);
+      white-space:nowrap;
+    }
+    .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; position:relative}
+    .chip{
+      font-size:12px;
+      color: var(--muted);
+      padding:7px 9px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background: rgba(255,255,255,.03);
+      transition:.2s ease;
+    }
+    .chip:hover{transform: translateY(-1px); background: var(--card2); color: var(--text)}
+
+    /* Sections */
+    section{padding: 34px 0}
+    .section-title{display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:12px}
+    .section-title h2{margin:0; font-size:18px; letter-spacing:-.2px}
+    .section-title p{margin:0; color:var(--muted); font-size:13px}
+
+    .grid{display:grid; grid-template-columns:repeat(12,1fr); gap:var(--gap)}
+    .col-12{grid-column:span 12}
+    .col-8{grid-column:span 8}
+    .col-7{grid-column:span 7}
+    .col-6{grid-column:span 6}
+    .col-5{grid-column:span 5}
+    .col-4{grid-column:span 4}
+    @media (max-width: 920px){
+      .col-8,.col-7,.col-6,.col-5,.col-4{grid-column:span 12}
+    }
+
+    .panel{
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, var(--card), rgba(255,255,255,.02));
+      border-radius: var(--r1);
+      padding:18px;
+      position:relative;
+      overflow:hidden;
+      transition:.22s ease;
+      transform: translateZ(0);
+    }
+    .panel:hover{transform: translateY(-2px); background: linear-gradient(180deg, var(--card2), rgba(255,255,255,.02))}
+    .panel h3{margin:0 0 6px; font-size:15px; letter-spacing:-.2px}
+    .meta{display:flex; flex-wrap:wrap; gap:10px; color:var(--muted); font-size:12px; margin-bottom:10px}
+    .desc{margin:0; color:var(--muted); font-size:13px}
+    .sep{height:1px; background:var(--line); margin:14px 0}
+    .glowline{
+      height:1px;
+      background: linear-gradient(90deg, transparent, rgba(124,58,237,.7), rgba(6,182,212,.55), transparent);
+      opacity:.75;
+      margin:18px 0 8px;
+    }
+
+    /* Feature list */
+    .feature{
+      display:flex; gap:12px;
+      padding:12px;
+      border-radius: 16px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      transition:.22s ease;
+    }
+    .feature:hover{transform: translateY(-2px); background: var(--card2)}
+    .ico{
+      width:38px; height:38px; border-radius:14px;
+      border:1px solid rgba(255,255,255,.18);
+      background: linear-gradient(135deg, rgba(124,58,237,.70), rgba(6,182,212,.55));
+      box-shadow: 0 18px 50px rgba(124,58,237,.22);
+      flex: 0 0 auto;
+    }
+    [data-theme="light"] .ico{border-color: rgba(10,15,23,.12)}
+    .feature b{display:block; font-size:14px}
+    .feature span{display:block; font-size:12px; color:var(--muted); margin-top:4px}
+
+    /* Project / screenshots placeholders */
+    .shot{
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      border-radius: 18px;
+      height: 220px;
+      position:relative;
+      overflow:hidden;
+    }
+    .shot::before{
+      content:"";
+      position:absolute; inset:-40px;
+      background:
+        radial-gradient(320px 160px at 25% 20%, rgba(124,58,237,.25), transparent 60%),
+        radial-gradient(320px 160px at 80% 5%, rgba(6,182,212,.18), transparent 60%),
+        radial-gradient(320px 160px at 65% 85%, rgba(34,197,94,.14), transparent 60%);
+      filter: blur(10px);
+      opacity:.85;
+    }
+    .shot .label{
+      position:absolute; left:14px; bottom:14px;
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.25);
+      color: var(--muted);
+      font-size:12px;
+      backdrop-filter: blur(10px);
+    }
+    [data-theme="light"] .shot .label{background: rgba(255,255,255,.55); color: var(--muted)}
+    .shot .hint{
+      position:absolute; right:14px; bottom:14px;
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px dashed var(--line);
+      background: rgba(255,255,255,.03);
+      color: var(--muted);
+      font-size:12px;
+    }
+
+    /* Reveal + tilt */
+    .reveal{opacity:0; transform: translateY(14px) scale(.99); transition: .75s cubic-bezier(.2,.8,.2,1)}
+    .reveal.in{opacity:1; transform:none}
+    .tilt{will-change: transform; transform-style:preserve-3d}
+    .tilt:hover{transition: transform .12s ease}
+
+    /* Footer */
+    footer{padding:28px 0 48px; border-top:1px solid var(--line); color:var(--muted); font-size:12px}
+    .foot{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:center}
+
+    @media (prefers-reduced-motion: reduce){
+      *{animation:none !important; transition:none !important}
+      body{scroll-behavior:auto}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="fx" aria-hidden="true">
+    <div class="orb a" id="orbA"></div>
+    <div class="orb b" id="orbB"></div>
+    <div class="orb c" id="orbC"></div>
+    <div class="grain"></div>
+  </div>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="Go to top">
+        <span class="logo" aria-hidden="true"></span>
+        <span>my-project</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#docs">Docs</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#contact">Contact</a>
+
+        <button class="pill" id="themeBtn" type="button" aria-label="Toggle theme">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="themeLabel">Dark</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-grid">
+        <div class="card reveal tilt" data-tilt>
+          <div class="card-inner">
+            <div class="kicker">
+              <span class="badge"><span class="dot" style="width:7px;height:7px"></span> DevOps / Platform Tooling</span>
+              <span class="badge">Bash · Prometheus · Grafana</span>
+              <span class="badge">MVP-ready</span>
+            </div>
+
+            <h1 class="h1">
+              <span class="grad1">my-project</span><br/>
+              <span class="grad2">observability</span> made simple.
+            </h1>
+
+            <p class="sub">
+              Lightweight monitoring pipeline for labs & small teams:
+              collect → parse → export metrics. Designed to be reproducible, auditable,
+              and easy to extend.
+              <span class="mono" style="opacity:.85">“small surface · clear outputs · automation-first”</span>
+            </p>
+
+            <div class="cta">
+              <a class="btn primary ripple" href="#features">
+                <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                Explore Features
+              </a>
+              <a class="btn ripple" href="#docs">
+                <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M6 4h9l3 3v13H6z" stroke="currentColor" stroke-width="2"/><path d="M15 4v4h4" stroke="currentColor" stroke-width="2"/></svg>
+                Read Docs
+              </a>
+              <a class="btn ripple" href="https://github.com/" target="_blank" rel="noreferrer">
+                <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M9 19c-4 1.5-4-2.5-5-3m10 6v-3.5c0-1 .1-1.5-.5-2 2-.2 4-.9 4-4a3.1 3.1 0 0 0-.9-2.2A2.9 2.9 0 0 0 16.6 4S15.8 3.8 14 5a12.3 12.3 0 0 0-5.9 0C6.2 3.8 5.4 4 5.4 4A2.9 2.9 0 0 0 5 6.3 3.1 3.1 0 0 0 4.1 8.5c0 3.1 2 3.8 4 4-.4.3-.5.7-.5 1.4V22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                GitHub
+              </a>
+            </div>
+
+            <div class="glowline"></div>
+            <div class="panel" style="padding:14px; border-radius:16px; background: rgba(255,255,255,.03);">
+              <div class="meta" style="margin:0">
+                <span><b style="color:var(--text)">Target:</b> Lab / MVP / small infra</span>
+                <span>·</span>
+                <span><b style="color:var(--text)">Output:</b> CSV + Prometheus metrics</span>
+                <span>·</span>
+                <span><b style="color:var(--text)">Ops:</b> cron/systemd ready</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="side">
+          <div class="mini reveal tilt" data-tilt>
+            <h3>Quick Stats</h3>
+            <div class="stat">
+              <div><b>Pipeline</b><br/><span>collect → analyze → export</span></div>
+              <span class="kbd">simple</span>
+            </div>
+            <div class="stat">
+              <div><b>Storage</b><br/><span>raw + csv + metrics</span></div>
+              <span class="kbd">auditable</span>
+            </div>
+            <div class="stat">
+              <div><b>Extensible</b><br/><span>add new metrics in minutes</span></div>
+              <span class="kbd">modular</span>
+            </div>
+            <div class="chips">
+              <span class="chip">Bash</span>
+              <span class="chip">awk</span>
+              <span class="chip">cron</span>
+              <span class="chip">Prometheus</span>
+              <span class="chip">Grafana</span>
+            </div>
+          </div>
+
+          <div class="mini reveal tilt" data-tilt>
+            <h3>CTA</h3>
+            <div class="chips">
+              <a class="chip" href="#docs">Install</a>
+              <a class="chip" href="#architecture">Architecture</a>
+              <a class="chip" href="#roadmap">Roadmap</a>
+              <a class="chip" href="https://github.com/" target="_blank" rel="noreferrer">Repo</a>
+            </div>
+            <div class="sep"></div>
+            <p class="desc" style="margin:0; position:relative">
+              Replace GitHub link with your repo.
+              If you keep placeholders, it looks unfinished.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- FEATURES -->
+    <section id="features">
+      <div class="section-title reveal">
+        <h2>Features</h2>
+        <p>Minimal features, maximum clarity.</p>
+      </div>
+
+      <div class="grid">
+        <div class="panel col-4 reveal tilt" data-tilt>
+          <div class="feature">
+            <div class="ico" aria-hidden="true"></div>
+            <div>
+              <b>Reproducible outputs</b>
+              <span>Raw logs + CSV snapshots. Easy to audit & debug.</span>
+            </div>
+          </div>
+          <div class="sep"></div>
+          <p class="desc">Every run leaves a trail: you can answer “what happened?” later.</p>
+        </div>
+
+        <div class="panel col-4 reveal tilt" data-tilt>
+          <div class="feature">
+            <div class="ico" aria-hidden="true" style="background:linear-gradient(135deg, rgba(34,197,94,.70), rgba(6,182,212,.55))"></div>
+            <div>
+              <b>Prometheus-friendly</b>
+              <span>Export metrics for dashboards & alerting.</span>
+            </div>
+          </div>
+          <div class="sep"></div>
+          <p class="desc">Keep your monitoring stack standard: Prometheus + Grafana.</p>
+        </div>
+
+        <div class="panel col-4 reveal tilt" data-tilt>
+          <div class="feature">
+            <div class="ico" aria-hidden="true" style="background:linear-gradient(135deg, rgba(236,72,153,.70), rgba(124,58,237,.55))"></div>
+            <div>
+              <b>Automation-ready</b>
+              <span>cron/systemd timers without surprises.</span>
+            </div>
+          </div>
+          <div class="sep"></div>
+          <p class="desc">No “works on my machine”. Predictable intervals and paths.</p>
+        </div>
+
+        <div class="panel col-12 reveal">
+          <h3>What problem does it solve?</h3>
+          <div class="meta"><span>Labs</span><span>·</span><span>Small infra</span><span>·</span><span>Learning projects</span></div>
+          <p class="desc">
+            It gives you a consistent “metric trail” without heavy infra. You can start with shell,
+            and later swap exporters or storage without rewriting everything.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARCHITECTURE -->
+    <section id="architecture">
+      <div class="section-title reveal">
+        <h2>Architecture</h2>
+        <p>Simple pipeline, clear boundaries.</p>
+      </div>
+
+      <div class="grid">
+        <div class="panel col-7 reveal tilt" data-tilt>
+          <h3>Flow</h3>
+          <div class="meta"><span class="mono">collect.sh</span><span>→</span><span class="mono">analyze.sh</span><span>→</span><span class="mono">exporter</span></div>
+          <p class="desc">
+            Keep responsibilities split: collection is pure I/O, analysis is parsing/aggregation,
+            exporter is formatting. This makes testing and extension easier.
+          </p>
+          <div class="sep"></div>
+          <div class="shot">
+            <div class="label mono">collect → analyze → export</div>
+            <div class="hint mono">drop diagram / screenshot</div>
+          </div>
+        </div>
+
+        <div class="panel col-5 reveal tilt" data-tilt>
+          <h3>Data model</h3>
+          <div class="meta"><span>raw</span><span>·</span><span>csv</span><span>·</span><span>metrics</span></div>
+          <p class="desc">
+            Raw is for traceability, CSV for analysis, metrics for dashboards.
+            Choose retention based on cost and debug needs.
+          </p>
+          <div class="sep"></div>
+          <div class="chips">
+            <span class="chip mono">/raw/vmstat.txt</span>
+            <span class="chip mono">/csv/usage.csv</span>
+            <span class="chip mono">/metrics/node.prom</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOCS -->
+    <section id="docs">
+      <div class="section-title reveal">
+        <h2>Docs</h2>
+        <p>Copy/paste friendly setup.</p>
+      </div>
+
+      <div class="grid">
+        <div class="panel col-6 reveal tilt" data-tilt>
+          <h3>Install</h3>
+          <p class="desc">1) Clone · 2) Configure paths · 3) Run once · 4) Schedule.</p>
+          <div class="sep"></div>
+          <div class="panel" style="padding:14px; border-radius:16px; background: rgba(255,255,255,.03);">
+            <div class="meta" style="margin:0"><span class="mono">git clone ...</span></div>
+            <div class="meta" style="margin:0"><span class="mono">./collect.sh</span></div>
+            <div class="meta" style="margin:0"><span class="mono">./analyze.sh</span></div>
+            <div class="meta" style="margin:0"><span class="mono">systemd/cron</span></div>
+          </div>
+          <p class="desc" style="margin-top:10px">
+            Replace these with your actual commands once your repo is ready.
+          </p>
+        </div>
+
+        <div class="panel col-6 reveal tilt" data-tilt>
+          <h3>Usage</h3>
+          <p class="desc">
+            Start with vmstat, then expand:
+            disk I/O, network, process count, container metrics.
+          </p>
+          <div class="sep"></div>
+          <div class="chips">
+            <span class="chip">CPU (us/sy)</span>
+            <span class="chip">Memory</span>
+            <span class="chip">I/O</span>
+            <span class="chip">Network</span>
+            <span class="chip">Containers</span>
+          </div>
+          <div class="sep"></div>
+          <p class="desc">
+            The key is consistency: same format, same labels, same interval.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROADMAP -->
+    <section id="roadmap">
+      <div class="section-title reveal">
+        <h2>Roadmap</h2>
+        <p>Small steps, real value.</p>
+      </div>
+
+      <div class="grid">
+        <div class="panel col-4 reveal tilt" data-tilt>
+          <h3>v0.1 MVP</h3>
+          <div class="meta"><span>Now</span></div>
+          <p class="desc">Stable collection + parsing + CSV. One dashboard.</p>
+          <div class="sep"></div>
+          <div class="chips">
+            <span class="chip">paths</span><span class="chip">logging</span><span class="chip">basic metrics</span>
+          </div>
+        </div>
+
+        <div class="panel col-4 reveal tilt" data-tilt>
+          <h3>v0.2 Exporter</h3>
+          <div class="meta"><span>Next</span></div>
+          <p class="desc">Prometheus textfile exporter + alert rules.</p>
+          <div class="sep"></div>
+          <div class="chips">
+            <span class="chip">node_exporter</span><span class="chip">alerts</span><span class="chip">runbook</span>
+          </div>
+        </div>
+
+        <div class="panel col-4 reveal tilt" data-tilt>
+          <h3>v1.0 Hardening</h3>
+          <div class="meta"><span>Later</span></div>
+          <p class="desc">Config file, tests, packaging, CI checks.</p>
+          <div class="sep"></div>
+          <div class="chips">
+            <span class="chip">config</span><span class="chip">tests</span><span class="chip">CI</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-title reveal">
+        <h2>Contact</h2>
+        <p>Replace placeholders.</p>
+      </div>
+
+      <div class="grid">
+        <div class="panel col-7 reveal tilt" data-tilt>
+          <h3>Interested?</h3>
+          <p class="desc">
+            If you want to collaborate or review the design, reach out.
+          </p>
+          <div class="sep"></div>
+          <div class="meta"><span>Email:</span> <a class="mono" href="mailto:you@example.com">you@example.com</a></div>
+          <div class="meta"><span>Repo:</span> <a class="mono" href="https://github.com/" target="_blank" rel="noreferrer">github.com/your-id/my-project</a></div>
+          <div class="sep"></div>
+          <div class="cta" style="margin-top:0">
+            <button class="btn ripple" type="button" id="copyEmailBtn" data-email="you@example.com">
+              <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M8 7h12v14H8z" stroke="currentColor" stroke-width="2"/><path d="M4 3h12v4H4z" stroke="currentColor" stroke-width="2"/></svg>
+              Copy Email
+            </button>
+            <a class="btn primary ripple" href="https://github.com/" target="_blank" rel="noreferrer">
+              <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M9 19c-4 1.5-4-2.5-5-3m10 6v-3.5c0-1 .1-1.5-.5-2 2-.2 4-.9 4-4a3.1 3.1 0 0 0-.9-2.2A2.9 2.9 0 0 0 16.6 4S15.8 3.8 14 5a12.3 12.3 0 0 0-5.9 0C6.2 3.8 5.4 4 5.4 4A2.9 2.9 0 0 0 5 6.3 3.1 3.1 0 0 0 4.1 8.5c0 3.1 2 3.8 4 4-.4.3-.5.7-.5 1.4V22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Open Repo
+            </a>
+          </div>
+        </div>
+
+        <div class="panel col-5 reveal tilt" data-tilt>
+          <h3>Short pitch</h3>
+          <p class="desc">
+            my-project is a minimal, auditable monitoring pipeline that grows with you.
+          </p>
+          <div class="sep"></div>
+          <p class="desc">
+            <span class="mono">Press T</span> to toggle theme · <span class="mono">/</span> jump to Features
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap foot">
+        <div>© <span id="year"></span> my-project. Built for GitHub Pages.</div>
+        <div class="mono">micro-interactions · tilt · parallax orbs</div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Theme
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('themeBtn');
+    const themeLabel = document.getElementById('themeLabel');
+
+    function setTheme(t){
+      if(t === 'light'){
+        root.setAttribute('data-theme', 'light');
+        themeLabel.textContent = 'Light';
+      } else {
+        root.removeAttribute('data-theme');
+        themeLabel.textContent = 'Dark';
+      }
+      localStorage.setItem('theme', t);
+    }
+    const saved = localStorage.getItem('theme');
+    if(saved) setTheme(saved);
+
+    themeBtn.addEventListener('click', () => {
+      const now = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      setTheme(now === 'light' ? 'dark' : 'light');
+    });
+
+    // Keyboard shortcuts
+    window.addEventListener('keydown', (e) => {
+      if(e.key.toLowerCase() === 't') themeBtn.click();
+      if(e.key === '/'){
+        e.preventDefault();
+        document.getElementById('features').scrollIntoView({behavior:'smooth'});
+      }
+    });
+
+    // Copy email (works for the button in contact section)
+    const copyBtn = document.getElementById('copyEmailBtn');
+    if(copyBtn){
+      copyBtn.addEventListener('click', async () => {
+        const email = copyBtn.getAttribute('data-email');
+        try{
+          await navigator.clipboard.writeText(email);
+          const old = copyBtn.textContent;
+          copyBtn.textContent = 'Copied';
+          setTimeout(() => copyBtn.textContent = old, 1200);
+        }catch(e){
+          alert('Copy failed. Check browser permissions.');
+        }
+      });
+    }
+
+    // Reveal
+    const els = [...document.querySelectorAll('.reveal')];
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if(en.isIntersecting){
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(el => io.observe(el));
+
+    // Ripple (buttons)
+    document.querySelectorAll('.ripple').forEach((btn) => {
+      btn.addEventListener('pointermove', (e) => {
+        const r = btn.getBoundingClientRect();
+        const x = ((e.clientX - r.left) / r.width) * 100;
+        const y = ((e.clientY - r.top) / r.height) * 100;
+        btn.style.setProperty('--x', x + '%');
+        btn.style.setProperty('--y', y + '%');
+      });
+    });
+
+    // Tilt
+    const tilts = [...document.querySelectorAll('[data-tilt]')];
+    const maxTilt = 6;
+    tilts.forEach((el) => {
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width;
+        const py = (e.clientY - r.top) / r.height;
+        const rx = (maxTilt/2 - py * maxTilt).toFixed(2);
+        const ry = (px * maxTilt - maxTilt/2).toFixed(2);
+        el.style.transform = `translateY(-2px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      });
+      el.addEventListener('pointerleave', () => {
+        el.style.transform = '';
+      });
+    });
+
+    // Parallax orbs
+    const orbA = document.getElementById('orbA');
+    const orbB = document.getElementById('orbB');
+    const orbC = document.getElementById('orbC');
+
+    let mx = 0, my = 0;
+    window.addEventListener('pointermove', (e) => {
+      mx = (e.clientX / window.innerWidth - 0.5);
+      my = (e.clientY / window.innerHeight - 0.5);
+    });
+
+    function raf(){
+      const sy = window.scrollY || 0;
+      orbA.style.transform = `translate3d(${mx*40}px, ${my*40 + sy*0.02}px, 0)`;
+      orbB.style.transform = `translate3d(${mx*-45}px, ${my*35 + sy*0.015}px, 0)`;
+      orbC.style.transform = `translate3d(${mx*25}px, ${my*-25 + sy*0.025}px, 0)`;
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
